@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recastq"
+version = "0.2.0"
+description = "Weight recasting as preprocessing for low-bit LLM quantization"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = ["torch>=2.1", "transformers>=4.45", "safetensors", "datasets"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+recastq = "recastq.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["recastq*"]
